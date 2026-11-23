@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bahan Unit Menulis Argumentatif</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow" id="mk"></p>
+    <h1 id="judul"></h1>
+    <p class="lead">Bahan baca dan daftar bawaan untuk empat pertemuan. Lembar kerja dibagikan dosen di kelas dan dikerjakan di kertas.</p>
+  </div>
+</header>
+<main class="wrap">
+  <section aria-labelledby="h-bahan">
+    <h2 id="h-bahan">Bahan baca</h2>
+    <p class="sub">Unduh, baca di rumah, lalu bawa cetakannya ke kelas sesuai daftar pertemuan di bawah.</p>
+    <div class="bahan" id="bahan"></div>
+  </section>
+
+  <section aria-labelledby="h-pertemuan">
+    <h2 id="h-pertemuan">Empat pertemuan</h2>
+    <p class="sub">Setiap pertemuan 100 menit. Tanggal diumumkan dosen bila belum tertera.</p>
+    <div class="grid" id="pertemuan"></div>
+  </section>
+
+  <section aria-labelledby="h-aturan">
+    <h2 id="h-aturan">Yang perlu diingat</h2>
+    <ol class="rules" id="aturan"></ol>
+  </section>
+
+  <section id="angketSec" class="hidden" aria-labelledby="h-angket">
+    <h2 id="h-angket">Angket pengalaman Anda</h2>
+    <div class="angket">
+      <p>Diisi setelah pertemuan 4. Tanpa nama dan tanpa NIM, dan tidak memengaruhi nilai. Dosen pengampu tidak berada di ruang saat Anda mengisi.</p>
+      <a class="btn" id="angketLink" href="#">Buka angket</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div id="prodi"></div>
+    <div id="peneliti"></div>
+    <div id="kontak"></div>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script>
+(function () {
+  var P = window.PORTAL;
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+
+  document.getElementById('mk').textContent = P.mataKuliah;
+  document.getElementById('judul').textContent = P.judul;
+  document.getElementById('prodi').textContent = P.prodi;
+  document.getElementById('peneliti').textContent = 'Peneliti: ' + P.peneliti;
+  document.getElementById('kontak').textContent = P.kontak;
+
+  var bahan = document.getElementById('bahan');
+  P.bahan.forEach(function (b) {
+    var row = el('div', 'item');
+    row.appendChild(el('div', 'kode', b.kode));
+    var mid = el('div');
+    mid.appendChild(el('h3', '', b.judul));
+    mid.appendChild(el('p', '', b.kapan + (b.cetak ? '. Bawa cetakannya ke kelas.' : '.')));
+    row.appendChild(mid);
+    if (b.tersedia && !b.tahan) {
+      var a = el('a', 'btn', 'Unduh PDF'); a.href = b.berkas; a.setAttribute('download', '');
+      row.appendChild(a);
+    } else if (b.tersedia && b.tahan && P.bukaTahan) {
+      var a2 = el('a', 'btn', 'Unduh PDF'); a2.href = b.berkas; a2.setAttribute('download', '');
+      row.appendChild(a2);
+    } else {
+      row.appendChild(el('span', 'chip wait', b.tahan ? 'Setelah pertemuan 1' : 'Belum diunggah'));
+    }
+    bahan.appendChild(row);
+  });
+
+  var pt = document.getElementById('pertemuan');
+  P.pertemuan.forEach(function (p, i) {
+    var c = el('article', 'card');
+    c.appendChild(el('h3', '', 'Pertemuan ' + p.no));
+    c.appendChild(el('p', 'when', P.jadwal[i] ? P.jadwal[i] : 'Tanggal diumumkan dosen'));
+    c.appendChild(el('p', 'label', 'Bawa'));
+    var ul = el('ul'); p.bawa.forEach(function (t) { ul.appendChild(el('li', '', t)); }); c.appendChild(ul);
+    if (p.luar) c.appendChild(el('div', 'note', p.luar));
+    pt.appendChild(c);
+  });
+
+  var ol = document.getElementById('aturan');
+  P.aturan.forEach(function (t) { ol.appendChild(el('li', '', t)); });
+
+  if (P.angketUrl) {
+    document.getElementById('angketSec').classList.remove('hidden');
+    document.getElementById('angketLink').href = P.angketUrl;
+  }
+})();
+</script>
+</body>
+</html>
