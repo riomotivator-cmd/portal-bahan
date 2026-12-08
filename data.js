@@ -70,7 +70,7 @@ window.PORTAL = {
 
     { kode: 'L2', judul: 'Bahan ajar ringkas: menulis argumen kritis-kreatif bermultimodal',
       berkas: 'materi/L2_Bahan_Ajar_Ringkas.pdf',
-      kapan: 'Dibaca sebelum pertemuan 1', tersedia: true, berkasInfo: '6 halaman · 295 KB', cetak: true },
+      kapan: 'Dibaca sebelum pertemuan 1; salinan cetaknya dibagikan dosen di kelas', tersedia: true, berkasInfo: '6 halaman · 295 KB', cetak: false },
 
     { kode: 'L5', judul: 'Panduan pemanfaatan mode verbal, visual, dan data',
       berkas: 'materi/L5_Panduan_Mode.pdf',
@@ -78,7 +78,7 @@ window.PORTAL = {
 
     { kode: 'L8', judul: 'Rubrik penilaian (versi mahasiswa)',
       berkas: 'materi/L8_Rubrik_Mahasiswa.pdf',
-      kapan: 'Dibaca sebelum pertemuan 1', tersedia: true, berkasInfo: '4 halaman · 61 KB', cetak: true },
+      kapan: 'Dibaca sebelum pertemuan 1; salinan cetaknya dibagikan dosen di kelas', tersedia: true, berkasInfo: '4 halaman · 61 KB', cetak: false },
 
     // L4A: berkas PDF sengaja BELUM diunggah ke folder materi/. Repositori ini
     // publik, jadi berkas yang sudah diunggah dapat dijangkau siapa pun yang
@@ -97,7 +97,7 @@ window.PORTAL = {
     { no: 1,
       fokus: '',
       bawa: ['Map artefak dan alat tulis',
-             'L2, L5, L7, dan L8 yang sudah dibaca di rumah (cetak)'],
+             'L5 dan L7 yang sudah dibaca di rumah (cetak)'],
       luar: 'Sesudah pertemuan 1: telusuri sedikitnya satu sumber tambahan, termasuk satu yang berlawanan dengan dugaan awal Anda. Catat penulis, tahun, judul, dan penerbit atau laman setiap sumber. Ketentuan L7 berlaku.' },
 
     { no: 2,
