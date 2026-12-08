@@ -1,7 +1,7 @@
 /* ============================================================
    PORTAL BAHAN — SATU-SATUNYA BERKAS YANG PERLU DIUBAH
    Semua isi yang sering berubah ada di sini. Jangan mengubah
-   index.html atau style.css kecuali memang mengubah tampilan.
+   index.html, app.js, atau style.css kecuali memang mengubah tampilan.
 
    Cara mengubah yang paling sering dipakai:
    1. Jadwal berubah .......... ubah bagian "jadwal"
@@ -27,10 +27,15 @@ window.PORTAL = {
   kontak: {
     nama: 'Rio Saputra',
     peran: 'Dosen pengampu sekaligus peneliti',
+    // ikon yang tersedia: chat, surel, pin, orang, info
+    // kanal dengan nilai kosong tidak ditampilkan
     kanal: [
-      { label: 'Grup kelas', nilai: 'Pertanyaan harian tentang bahan dan jadwal', tautan: '' },
-      { label: 'Surel kampus', nilai: '', tautan: '' },   // isi mis. 'rio@umb.ac.id' -> tombol surel muncul sendiri
-      { label: 'Temu langsung', nilai: 'Sebelum dan sesudah pertemuan, di Ruang Literasi', tautan: '' }
+      { label: 'WhatsApp', nilai: '0852-6717-3732', ket: 'Pesan singkat, dibalas pada jam kerja',
+        tautan: 'https://wa.me/6285267173732', ikon: 'chat' },
+      { label: 'Surel', nilai: 'riosaputra@umb.ac.id', ket: 'Untuk hal yang perlu catatan tertulis',
+        tautan: '', ikon: 'surel' },
+      { label: 'Temu langsung', nilai: 'Ruang Literasi', ket: 'Sebelum dan sesudah pertemuan',
+        tautan: '', ikon: 'pin' }
     ]
   },
 
@@ -75,10 +80,14 @@ window.PORTAL = {
       berkas: 'materi/L8_Rubrik_Mahasiswa.pdf',
       kapan: 'Dibaca sebelum pertemuan 1', tersedia: true, berkasInfo: '4 halaman · 61 KB', cetak: true },
 
+    // L4A: berkas PDF sengaja BELUM diunggah ke folder materi/. Repositori ini
+    // publik, jadi berkas yang sudah diunggah dapat dijangkau siapa pun yang
+    // menebak alamatnya, walau tombolnya disembunyikan. Unggah PDF-nya setelah
+    // pertemuan 1 selesai, lalu ubah tersedia menjadi true.
     { kode: 'L4A', judul: 'Paket sumber unit (salinan)',
       berkas: 'materi/L4A_Paket_Sumber.pdf',
-      kapan: 'Tersedia setelah pertemuan 1; cetakan dibagikan dosen di kelas',
-      tersedia: true, berkasInfo: '6 halaman · 218 KB', cetak: true, tahan: true }
+      kapan: 'Dibagikan dosen pada pertemuan 1; salinan unduhan menyusul',
+      tersedia: false, berkasInfo: '6 halaman · 218 KB', cetak: true, tahan: true }
   ],
 
   /* ---------- Isi tiap pertemuan ----------

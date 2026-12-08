@@ -10,57 +10,84 @@ Laman langsung: <https://riomotivator-cmd.github.io/portal-bahan/>
 | Berkas | Isi | Perlu diubah? |
 |---|---|---|
 | `data.js` | Semua isi: jadwal, bahan, aturan, kontak, angket | **Ya — hanya ini** |
-| `index.html` | Rangka halaman dan logika tampilan | Jarang |
-| `style.css` | Tampilan | Jarang |
+| `index.html` | Rangka halaman | Jarang |
+| `app.js` | Logika tampilan (status, hitung mundur, daftar) | Jarang |
+| `style.css` | Tampilan dan warna | Jarang |
 | `materi/` | Berkas PDF bahan baca | Ya, saat mengunggah PDF |
 
-Semua isi yang berubah dari waktu ke waktu ada di `data.js`. Tidak perlu
-menyentuh `index.html` atau `style.css` untuk pekerjaan harian.
+Semua yang berubah dari waktu ke waktu ada di `data.js`.
 
-## Empat pekerjaan yang paling sering
+## Lima pekerjaan yang paling sering
 
 ### 1. Mengunggah PDF bahan baca
 
 Unggah PDF ke folder `materi/` dengan nama **persis** seperti di bawah, lalu
-ubah `tersedia: false` menjadi `tersedia: true` pada baris bahan tersebut di
-`data.js`. Tombol "Unduh PDF" langsung hidup.
+ubah `tersedia: false` menjadi `tersedia: true` pada baris bahan tersebut.
 
-| Kode | Nama berkas |
-|---|---|
-| L7 | `materi/L7_Ketentuan_AI.pdf` |
-| L2 | `materi/L2_Bahan_Ajar_Ringkas.pdf` |
-| L5 | `materi/L5_Panduan_Mode.pdf` |
-| L8 | `materi/L8_Rubrik_Mahasiswa.pdf` |
-| L4A | `materi/L4A_Paket_Sumber.pdf` |
+| Kode | Nama berkas | Status |
+|---|---|---|
+| L7 | `materi/L7_Ketentuan_AI.pdf` | sudah diunggah |
+| L2 | `materi/L2_Bahan_Ajar_Ringkas.pdf` | sudah diunggah |
+| L5 | `materi/L5_Panduan_Mode.pdf` | sudah diunggah |
+| L8 | `materi/L8_Rubrik_Mahasiswa.pdf` | sudah diunggah |
+| L4A | `materi/L4A_Paket_Sumber.pdf` | **sengaja ditahan, lihat bagian 5** |
 
 Nama berkas peka huruf besar-kecil dan tidak boleh memakai spasi.
+Bila menambah bahan baru, isi juga `berkasInfo` dengan jumlah halaman dan
+ukurannya, misalnya `'4 halaman · 63 KB'`.
 
 ### 2. Mengubah jadwal
-
-Pada bagian `jadwal` di `data.js`:
 
 ```js
 { tanggal: '2026-12-10', mulai: '09:00', selesai: '10:40' }
 ```
 
-Nama hari, hitung mundur ("lusa", "3 hari lagi"), dan penanda
-Selesai / Sedang berlangsung / Berikutnya dihitung sendiri oleh halaman.
-Tanggal dikosongkan = tertulis "Tanggal diumumkan dosen".
+Nama hari, hitung mundur, tanggal ringkas pada penanda kemajuan, dan label
+Selesai / Sedang berlangsung / Berikutnya semuanya dihitung sendiri oleh
+halaman dari tanggal ini. Tanggal dikosongkan = "Tanggal diumumkan dosen".
 
-### 3. Membuka angket
+### 3. Mengubah kontak
+
+Pada bagian `kontak.kanal`. Kanal yang `nilai`-nya kosong tidak ditampilkan.
+Ikon yang tersedia: `chat`, `surel`, `pin`, `orang`, `info`. Nilai yang
+mengandung `@` otomatis menjadi tautan surel.
+
+### 4. Membuka angket
 
 Tempel tautan Google Form pada `angketUrl`. Selama kosong, seluruh bagian
 angket tersembunyi dari mahasiswa.
 
-### 4. Membuka paket sumber (L4A)
+### 5. Membuka paket sumber (L4A) setelah pertemuan 1
 
-`bukaTahan: 'auto'` — L4A terbuka sendiri setelah pertemuan 1 selesai.
-Ganti menjadi `true` untuk membukanya sekarang, atau `false` untuk menahannya.
+Repositori ini **publik**. Berkas apa pun yang sudah diunggah dapat dijangkau
+siapa saja yang menebak alamatnya atau membuka daftar berkas di GitHub,
+walaupun tombol unduhnya disembunyikan di halaman. Karena L4A baru boleh
+dibuka setelah pertemuan 1, PDF-nya sengaja **belum** diunggah.
 
-## Catatan
+Setelah pertemuan 1 selesai:
 
-- Jangan menulis nomor telepon pribadi di `data.js`: laman ini publik.
-- Lembar kerja, templat, dan Contoh Terisi memang **tidak** dimuat di portal;
-  semuanya dibagikan dosen di kelas dalam bentuk kertas.
-- Setelah revisi Prototipe II, cocokkan kembali isi `data.js` dengan
-  Tabel 4.2 dan Bagian 5 buku model.
+1. Unggah `L4A_Paket_Sumber.pdf` ke folder `materi/`.
+2. Ubah `tersedia: false` menjadi `tersedia: true` pada baris L4A.
+
+Penahan waktunya sendiri diatur oleh `bukaTahan`:
+`'auto'` (terbuka sendiri setelah pertemuan 1 selesai), `true`, atau `false`.
+
+## Catatan teknis
+
+- Tidak ada kerangka kerja, tidak ada paket, tidak ada proses bangun.
+  Cukup tiga berkas statis; cukup diunggah ke GitHub Pages.
+- Seluruh teks dimasukkan dengan `textContent`, bukan `innerHTML`, sehingga
+  isi `data.js` tidak dapat menyuntikkan HTML ke halaman.
+- `Content-Security-Policy` pada `index.html` hanya mengizinkan skrip dari
+  domain sendiri. Tidak ada skrip pihak ketiga dan tidak ada pelacak.
+- Halaman diberi `noindex` agar instrumen penelitian tidak masuk mesin pencari.
+- Warna sudah diperiksa terhadap rasio kontras WCAG AA pada mode terang
+  maupun gelap.
+- Ada gaya cetak: Ctrl+P menghasilkan lembar bersih tanpa tombol dan menu.
+
+## Catatan isi
+
+Kop pada kelima PDF tertulis "Mata Kuliah Menulis Akademik", sedangkan nama
+resmi mata kuliah adalah "Menulis". Perlu diseragamkan pada berkas sumber
+buku model saat revisi Prototipe II, sekalian mencocokkan isi `data.js`
+dengan Tabel 4.2 dan Bagian 5 buku.
