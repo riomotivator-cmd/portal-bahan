@@ -1,38 +1,116 @@
-/* Semua isi yang sering berubah ada di berkas ini. Ubah di sini, bukan di index.html.
-   Setelah buku model direvisi (Prototipe II), cocokkan lagi dengan Tabel 4.2 dan Bagian 5 buku. */
+/* ============================================================
+   PORTAL BAHAN — SATU-SATUNYA BERKAS YANG PERLU DIUBAH
+   Semua isi yang sering berubah ada di sini. Jangan mengubah
+   index.html atau style.css kecuali memang mengubah tampilan.
+
+   Cara mengubah yang paling sering dipakai:
+   1. Jadwal berubah .......... ubah bagian "jadwal"
+   2. PDF sudah diunggah ...... ubah tersedia: false -> true
+   3. Angket siap ............. isi "angketUrl"
+   4. Setelah revisi Prototipe II, cocokkan lagi dengan
+      Tabel 4.2 dan Bagian 5 buku model.
+   ============================================================ */
 window.PORTAL = {
+
+  /* ---------- Identitas ---------- */
   judul: 'Unit Menulis Esai Argumentatif',
   mataKuliah: 'Mata kuliah Menulis',
   prodi: 'Program Studi Pendidikan Bahasa dan Sastra Indonesia, FKIP Universitas Muhammadiyah Bengkulu',
   peneliti: 'Rio Saputra',
-  kontak: 'Hubungi peneliti melalui grup kelas.',  // jangan tulis nomor pribadi bila situs ini publik
-  angketUrl: '',                                    // tempel tautan Google Form mahasiswa; kosong = bagian angket tersembunyi
-  jadwal: ['', '', '', ''],                         // mis. 'Selasa, 1 Desember 2026, 08.00'; kosong = belum diumumkan
+  diperbarui: '2026-12-08',   // tanggal terakhir isi portal ini diubah (YYYY-MM-DD)
 
-  // Hanya bahan baca. Lembar kerja, templat, dan Contoh Terisi sengaja TIDAK ada di sini.
-  bahan: [
-    { kode: 'L7', judul: 'Ketentuan pemakaian kecerdasan buatan generatif', berkas: 'materi/L7_Ketentuan_AI.pdf',
-      kapan: 'Dibaca sebelum pertemuan 1', tersedia: false, cetak: true },
-    { kode: 'L2', judul: 'Bahan ajar ringkas: menulis argumen kritis-kreatif bermultimodal', berkas: 'materi/L2_Bahan_Ajar_Ringkas.pdf',
-      kapan: 'Dibaca sebelum pertemuan 1', tersedia: false, cetak: true },
-    { kode: 'L5', judul: 'Panduan pemanfaatan mode verbal, visual, dan data', berkas: 'materi/L5_Panduan_Mode.pdf',
-      kapan: 'Dibaca sebelum pertemuan 1', tersedia: false, cetak: true },
-    { kode: 'L8', judul: 'Rubrik penilaian (versi mahasiswa)', berkas: 'materi/L8_Rubrik_Mahasiswa.pdf',
-      kapan: 'Dibaca sebelum pertemuan 1', tersedia: false, cetak: true },
-    { kode: 'L4A', judul: 'Paket sumber unit (salinan)', berkas: 'materi/L4A_Paket_Sumber.pdf',
-      kapan: 'Tersedia setelah pertemuan 1; cetakan dibagikan dosen di kelas', tersedia: false, cetak: true,
-      tahan: true }
+  /* ---------- Tempat kegiatan ---------- */
+  tempat: 'Ruang Literasi, Perpustakaan Kampus 1 Universitas Muhammadiyah Bengkulu',
+
+  /* ---------- Kontak ----------
+     Jangan menulis nomor pribadi di sini: laman ini publik.        */
+  kontak: {
+    nama: 'Rio Saputra',
+    peran: 'Dosen pengampu sekaligus peneliti',
+    kanal: [
+      { label: 'Grup kelas', nilai: 'Pertanyaan harian tentang bahan dan jadwal', tautan: '' },
+      { label: 'Surel kampus', nilai: '', tautan: '' },   // isi mis. 'rio@umb.ac.id' -> tombol surel muncul sendiri
+      { label: 'Temu langsung', nilai: 'Sebelum dan sesudah pertemuan, di Ruang Literasi', tautan: '' }
+    ]
+  },
+
+  /* ---------- Angket ----------
+     Kosong = seluruh bagian angket tersembunyi.                    */
+  angketUrl: '',   // tempel tautan Google Form di antara tanda kutip
+
+  /* ---------- Jadwal empat pertemuan ----------
+     tanggal  : YYYY-MM-DD
+     mulai/selesai : jam 24 jam, format HH:MM
+     Kosongkan tanggal bila belum pasti -> otomatis tertulis
+     "Tanggal diumumkan dosen".                                     */
+  jadwal: [
+    { tanggal: '2026-12-10', mulai: '09:00', selesai: '10:40' },
+    { tanggal: '2026-12-14', mulai: '09:15', selesai: '10:55' },
+    { tanggal: '2026-12-17', mulai: '09:00', selesai: '10:40' },
+    { tanggal: '2026-12-21', mulai: '09:15', selesai: '10:55' }
   ],
 
+  /* ---------- Bahan baca ----------
+     tersedia : false = tombol unduh mati, tertulis "Belum diunggah"
+                true  = tombol unduh hidup (PDF harus sudah ada di folder materi/)
+     tahan    : true  = baru boleh dibuka sesudah pertemuan 1
+     Hanya bahan baca. Lembar kerja, templat, dan Contoh Terisi
+     sengaja TIDAK ada di sini.                                     */
+  bukaTahan: 'auto',   // 'auto' = terbuka sendiri sesudah pertemuan 1 selesai | true | false
+
+  bahan: [
+    { kode: 'L7', judul: 'Ketentuan pemakaian kecerdasan buatan generatif',
+      berkas: 'materi/L7_Ketentuan_AI.pdf',
+      kapan: 'Dibaca sebelum pertemuan 1', tersedia: true, berkasInfo: '2 halaman · 34 KB', cetak: true },
+
+    { kode: 'L2', judul: 'Bahan ajar ringkas: menulis argumen kritis-kreatif bermultimodal',
+      berkas: 'materi/L2_Bahan_Ajar_Ringkas.pdf',
+      kapan: 'Dibaca sebelum pertemuan 1', tersedia: true, berkasInfo: '6 halaman · 295 KB', cetak: true },
+
+    { kode: 'L5', judul: 'Panduan pemanfaatan mode verbal, visual, dan data',
+      berkas: 'materi/L5_Panduan_Mode.pdf',
+      kapan: 'Dibaca sebelum pertemuan 1', tersedia: true, berkasInfo: '4 halaman · 63 KB', cetak: true },
+
+    { kode: 'L8', judul: 'Rubrik penilaian (versi mahasiswa)',
+      berkas: 'materi/L8_Rubrik_Mahasiswa.pdf',
+      kapan: 'Dibaca sebelum pertemuan 1', tersedia: true, berkasInfo: '4 halaman · 61 KB', cetak: true },
+
+    { kode: 'L4A', judul: 'Paket sumber unit (salinan)',
+      berkas: 'materi/L4A_Paket_Sumber.pdf',
+      kapan: 'Tersedia setelah pertemuan 1; cetakan dibagikan dosen di kelas',
+      tersedia: true, berkasInfo: '6 halaman · 218 KB', cetak: true, tahan: true }
+  ],
+
+  /* ---------- Isi tiap pertemuan ----------
+     fokus : satu kalimat tentang kegiatan inti pertemuan.
+             Kosongkan bila belum ingin ditampilkan.                */
   pertemuan: [
-    { no: 1, bawa: ['Map artefak dan alat tulis', 'L2, L5, L7, dan L8 yang sudah dibaca di rumah (cetak)'],
+    { no: 1,
+      fokus: '',
+      bawa: ['Map artefak dan alat tulis',
+             'L2, L5, L7, dan L8 yang sudah dibaca di rumah (cetak)'],
       luar: 'Sesudah pertemuan 1: telusuri sedikitnya satu sumber tambahan, termasuk satu yang berlawanan dengan dugaan awal Anda. Catat penulis, tahun, judul, dan penerbit atau laman setiap sumber. Ketentuan L7 berlaku.' },
-    { no: 2, bawa: ['Paket sumber (cetak)', 'Daftar sumber tambahan hasil penelusuran', 'L2 dan L5 (cetak)'], luar: '' },
-    { no: 3, bawa: ['Rubrik (L8), L5, dan paket sumber (cetak)'], luar: '' },
-    { no: 4, bawa: ['Rubrik (L8) dan L2 (cetak)', 'Ponsel, hanya untuk memotret naskah akhir Anda di depan dosen pada penutup pertemuan'],
+
+    { no: 2,
+      fokus: '',
+      bawa: ['Paket sumber (cetak)',
+             'Daftar sumber tambahan hasil penelusuran',
+             'L2 dan L5 (cetak)'],
+      luar: '' },
+
+    { no: 3,
+      fokus: '',
+      bawa: ['Rubrik (L8), L5, dan paket sumber (cetak)'],
+      luar: '' },
+
+    { no: 4,
+      fokus: '',
+      bawa: ['Rubrik (L8) dan L2 (cetak)',
+             'Ponsel, hanya untuk memotret naskah akhir Anda di depan dosen pada penutup pertemuan'],
       luar: 'Sesudah pertemuan 4: ketik salinan naskah akhir tanpa menambah isi, lalu kirim kepada dosen paling lambat tiga hari sesudah pertemuan 4.' }
   ],
 
+  /* ---------- Yang perlu diingat ---------- */
   aturan: [
     'Semua lembar kerja dikerjakan di kertas, di kelas. Lembar dibagikan dosen pada langkah yang memakainya, jadi tidak ada yang perlu diunduh.',
     'Ponsel tidak dipakai di kelas, kecuali satu kali untuk memotret naskah akhir di depan dosen. Di luar kelas, ponsel boleh dipakai untuk menelusuri sumber tambahan.',
