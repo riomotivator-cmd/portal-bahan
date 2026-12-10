@@ -91,29 +91,58 @@ window.PORTAL = {
   ],
 
   /* ---------- Isi tiap pertemuan ----------
-     fokus : satu kalimat tentang kegiatan inti pertemuan.
-             Kosongkan bila belum ingin ditampilkan.                */
+     fokus    : satu kalimat tentang tujuan pertemuan.
+     kegiatan : urutan kegiatan di kelas (3 sampai 5 butir, singkat).
+     hasil    : satu kalimat tentang apa yang Anda hasilkan pada pertemuan itu.
+     bawa     : yang dibawa ke kelas.
+     luar     : tugas di luar kelas.
+     Semua kolom boleh dikosongkan; kolom kosong tidak ditampilkan.
+     Sumber isi: L2, L4A, L5, L7, dan L8 (Fase 1 sampai 4 = Pertemuan 1 sampai 4). */
   pertemuan: [
     { no: 1,
-      fokus: '',
+      fokus: 'Memahami isu unit, menafsirkan sumber, lalu menjajaki gagasan sampai Anda punya rumusan tesis sementara.',
+      kegiatan: ['Orientasi unit dan ketentuan pemakaian AI (L7), lalu isu unit dibacakan.',
+               'Membaca dua teks pendapat dan menafsirkan grafik serta tabel pada paket sumber.',
+               'Menjajaki gagasan lewat catatan curah gagasan dan peta pikiran, tanpa menilai dulu.',
+               'Memilih satu gagasan dan menuliskannya sebagai tesis sementara.',
+               'Menerima paket sumber untuk dibawa pulang.'],
+      hasil: 'Catatan curah gagasan, peta pikiran, dan rumusan tesis sementara.',
       bawa: ['Map artefak dan alat tulis',
              'L5 dan L7 yang sudah dibaca di rumah (cetak)'],
       luar: 'Sesudah pertemuan 1: telusuri sedikitnya satu sumber tambahan, termasuk satu yang berlawanan dengan dugaan awal Anda. Catat penulis, tahun, judul, dan penerbit atau laman setiap sumber. Ketentuan L7 berlaku.' },
 
     { no: 2,
-      fokus: '',
+      fokus: 'Menguji dugaan awal Anda dengan sumber: menilai kredibilitasnya, memeriksa data, lalu memetakan bukti dan kontraargumen.',
+      kegiatan: ['Menilai kredibilitas dan relevansi sumber tambahan yang Anda temukan.',
+               'Menjawab pertanyaan tentang kebijakan lembaga pada paket sumber.',
+               'Memeriksa grafik dan tabel: skala, pemilihan data, cara penyajian, dan apa yang boleh serta tidak boleh disimpulkan.',
+               'Menyusun matriks bukti untuk melihat celah dan bukti yang berat sebelah.',
+               'Menggambar peta argumen versi 1 dengan kolom kontraargumen.'],
+      hasil: 'Daftar sumber beralasan, matriks bukti, dan peta argumen versi 1.',
       bawa: ['Paket sumber (cetak)',
              'Daftar sumber tambahan hasil penelusuran',
              'L2 dan L5 (cetak)'],
       luar: '' },
 
     { no: 3,
-      fokus: '',
+      fokus: 'Mengubah peta argumen menjadi esai: menentukan bagian mana yang disajikan sebagai teks, grafik, atau tabel, lalu menulis dan saling meninjau draf.',
+      kegiatan: ['Menyempurnakan peta argumen (versi 2) dengan klaim, data, jaminan, dukungan, pembatas, sanggahan, dan kontraargumen.',
+               'Menentukan bagian argumen yang disajikan sebagai teks, grafik, atau tabel, dan hanya memakai yang benar-benar berfungsi.',
+               'Menulis draf esai sambil memeriksa diri dengan rubrik (L8).',
+               'Meninjau draf teman; setiap saran menyebut kode indikator rubrik.',
+               'Menguji setiap grafik atau tabel dengan pertanyaan: apa yang ditambahkannya pada argumen?'],
+      hasil: 'Peta argumen versi 2, draf esai, dan lembar tinjauan sejawat.',
       bawa: ['Rubrik (L8), L5, dan paket sumber (cetak)'],
       luar: '' },
 
     { no: 4,
-      fokus: '',
+      fokus: 'Menutup esai dengan simpulan yang sebanding dengan bukti, merevisi, lalu menyerahkan tulisan akhir.',
+      kegiatan: ['Menulis paragraf simpulan yang sebanding dengan bukti, beserta implikasinya.',
+               'Membuat peta konsep simpulan dan implikasi untuk memeriksa hubungan yang belum jelas.',
+               'Menulis catatan refleksi.',
+               'Merevisi tulisan, menilai tulisan sendiri dengan rubrik (L8), dan melampirkan pernyataan pemakaian AI.',
+               'Memotret naskah akhir di depan dosen pada penutup pertemuan.'],
+      hasil: 'Tulisan akhir, catatan refleksi, dan pernyataan pemakaian AI.',
       bawa: ['Rubrik (L8) dan L2 (cetak)',
              'Ponsel, hanya untuk memotret naskah akhir Anda di depan dosen pada penutup pertemuan'],
       luar: 'Sesudah pertemuan 4: ketik salinan naskah akhir tanpa menambah isi, lalu kirim kepada dosen paling lambat tiga hari sesudah pertemuan 4.' }

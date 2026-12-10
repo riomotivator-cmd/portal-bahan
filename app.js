@@ -34,6 +34,7 @@
     chat:     ['M21 11.5a8.4 8.4 0 0 1-12.8 7.2L3 21l2.3-5.2A8.4 8.4 0 1 1 21 11.5z'],
     orang:    ['M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2', 'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'],
     info:     ['M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z', 'M12 16v-4', 'M12 8h.01'],
+    centang:  ['M20 6L9 17l-5-5'],
     tema:     ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z']
   };
   function ikon(nama, ukuran) {
@@ -145,6 +146,7 @@
     sBox.appendChild(el('p', 'statuslabel',
       s.key === 'kini' ? 'Sedang berlangsung' : 'Pertemuan berikutnya'));
     sBox.appendChild(el('p', 'statusjudul', 'Pertemuan ' + nomor(idxSorot)));
+    if (p.fokus) sBox.appendChild(el('p', 'statusfokus', p.fokus));
 
     var tgl = tglPanjang(j);
     if (tgl) sBox.appendChild(barisIkon('statusdet', 'kalender', tgl));
@@ -258,6 +260,22 @@
     c.appendChild(barisIkon('when', 'kalender',
       tglP ? tglP + ' · ' + jamRentang(j) : 'Tanggal diumumkan dosen'));
     if (p.fokus) c.appendChild(el('p', 'fokus', p.fokus));
+
+    if (p.kegiatan && p.kegiatan.length) {
+      c.appendChild(el('p', 'label', 'Kegiatan di kelas'));
+      var olK = el('ol', 'langkah');
+      p.kegiatan.forEach(function (t) { olK.appendChild(el('li', '', t)); });
+      c.appendChild(olK);
+    }
+    if (p.hasil) {
+      var hs = el('div', 'hasil');
+      hs.appendChild(ikon('centang'));
+      var ht = el('div');
+      ht.appendChild(el('b', '', 'Hasil pertemuan'));
+      ht.appendChild(el('span', '', p.hasil));
+      hs.appendChild(ht);
+      c.appendChild(hs);
+    }
 
     c.appendChild(el('p', 'label', 'Bawa'));
     var ul = document.createElement('ul');
