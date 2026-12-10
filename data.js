@@ -80,14 +80,12 @@ window.PORTAL = {
       berkas: 'materi/L8_Rubrik_Mahasiswa.pdf',
       kapan: 'Dibaca sebelum pertemuan 1; salinan cetaknya dibagikan dosen di kelas', tersedia: true, berkasInfo: '4 halaman · 61 KB', cetak: false },
 
-    // L4A: berkas PDF sengaja BELUM diunggah ke folder materi/. Repositori ini
-    // publik, jadi berkas yang sudah diunggah dapat dijangkau siapa pun yang
-    // menebak alamatnya, walau tombolnya disembunyikan. Unggah PDF-nya setelah
-    // pertemuan 1 selesai, lalu ubah tersedia menjadi true.
+    // L4A: sengaja baru diunggah setelah pertemuan 1 selesai (10 Des 2026), karena
+    // repositori ini publik. Tombol unduhnya juga tertahan oleh bukaTahan.
     { kode: 'L4A', judul: 'Paket sumber unit (salinan)',
       berkas: 'materi/L4A_Paket_Sumber.pdf',
-      kapan: 'Dibagikan dosen pada pertemuan 1; salinan unduhan menyusul',
-      tersedia: false, berkasInfo: '6 halaman · 218 KB', cetak: true, tahan: true }
+      kapan: 'Dibagikan dosen pada pertemuan 1; salinan unduhan tersedia di sini',
+      tersedia: true, berkasInfo: '6 halaman · 218 KB', cetak: true, tahan: true }
   ],
 
   /* ---------- Isi tiap pertemuan ----------

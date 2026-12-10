@@ -30,7 +30,7 @@ ubah `tersedia: false` menjadi `tersedia: true` pada baris bahan tersebut.
 | L2 | `materi/L2_Bahan_Ajar_Ringkas.pdf` | sudah diunggah |
 | L5 | `materi/L5_Panduan_Mode.pdf` | sudah diunggah |
 | L8 | `materi/L8_Rubrik_Mahasiswa.pdf` | sudah diunggah |
-| L4A | `materi/L4A_Paket_Sumber.pdf` | **sengaja ditahan, lihat bagian 5** |
+| L4A | `materi/L4A_Paket_Sumber.pdf` | diunggah setelah pertemuan 1 (lihat bagian 5) |
 
 Nama berkas peka huruf besar-kecil dan tidak boleh memakai spasi.
 Bila menambah bahan baru, isi juga `berkasInfo` dengan jumlah halaman dan
@@ -57,20 +57,18 @@ mengandung `@` otomatis menjadi tautan surel.
 Tempel tautan Google Form pada `angketUrl`. Selama kosong, seluruh bagian
 angket tersembunyi dari mahasiswa.
 
-### 5. Membuka paket sumber (L4A) setelah pertemuan 1
+### 5. Bahan yang baru boleh dibuka setelah pertemuan tertentu
 
-Repositori ini **publik**. Berkas apa pun yang sudah diunggah dapat dijangkau
+Repositori ini **publik**: berkas apa pun yang sudah diunggah dapat dijangkau
 siapa saja yang menebak alamatnya atau membuka daftar berkas di GitHub,
-walaupun tombol unduhnya disembunyikan di halaman. Karena L4A baru boleh
-dibuka setelah pertemuan 1, PDF-nya sengaja **belum** diunggah.
+walaupun tombol unduhnya disembunyikan. Karena itu bahan yang ditahan
+(contohnya L4A sebelum pertemuan 1) **jangan diunggah dulu** ke `materi/`.
+L4A sudah diunggah pada 10 Desember 2026, sesudah pertemuan 1.
 
-Setelah pertemuan 1 selesai:
-
-1. Unggah `L4A_Paket_Sumber.pdf` ke folder `materi/`.
-2. Ubah `tersedia: false` menjadi `tersedia: true` pada baris L4A.
-
-Penahan waktunya sendiri diatur oleh `bukaTahan`:
-`'auto'` (terbuka sendiri setelah pertemuan 1 selesai), `true`, atau `false`.
+Untuk bahan baru yang perlu ditahan: beri `tahan: true`, unggah PDF-nya pada
+waktunya, lalu ubah `tersedia: false` menjadi `true`. `bukaTahan` mengatur
+tombolnya: `'auto'` (terbuka sendiri setelah pertemuan 1 selesai), `true`, atau
+`false`.
 
 ## Catatan teknis
 
