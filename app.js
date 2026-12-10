@@ -35,6 +35,7 @@
     orang:    ['M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2', 'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'],
     info:     ['M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z', 'M12 16v-4', 'M12 8h.01'],
     centang:  ['M20 6L9 17l-5-5'],
+    panah:    ['M6 9l6 6 6-6'],
     tema:     ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z']
   };
   function ikon(nama, ukuran) {
@@ -166,6 +167,17 @@
       sBox.appendChild(kotak);
     }
 
+    var sebelum = idxSorot > 0 ? daftarPertemuan[idxSorot - 1] : null;
+    if (sebelum && sebelum.luar && s.key !== 'kini') {
+      var isiTugas = sebelum.luar.replace(/^Sesudah pertemuan \d+:\s*/i, '');
+      isiTugas = isiTugas.charAt(0).toUpperCase() + isiTugas.slice(1);
+      var tg = el('div', 'tugas');
+      tg.appendChild(el('p', '', 'Tugas sebelum Pertemuan ' + nomor(idxSorot)));
+      tg.appendChild(el('span', '', isiTugas));
+      if (tgl) tg.appendChild(el('small', '', 'Selesaikan sebelum ' + tgl + '.'));
+      sBox.appendChild(tg);
+    }
+
     if (p.bawa && p.bawa.length) {
       var sp = el('div', 'siapkan');
       sp.appendChild(el('p', '', 'Yang perlu disiapkan'));
@@ -254,18 +266,19 @@
     kiri.appendChild(el('h3', '', 'Pertemuan ' + p.no));
     head.appendChild(kiri);
     head.appendChild(el('span', 'chip ' + s.key, s.label));
-    c.appendChild(head);
 
     var tglP = tglPanjang(j);
-    c.appendChild(barisIkon('when', 'kalender',
-      tglP ? tglP + ' · ' + jamRentang(j) : 'Tanggal diumumkan dosen'));
-    if (p.fokus) c.appendChild(el('p', 'fokus', p.fokus));
+    var kapanBaris = barisIkon('when', 'kalender',
+      tglP ? tglP + ' · ' + jamRentang(j) : 'Tanggal diumumkan dosen');
+
+    var isi = el('div', 'isi');
+    if (p.fokus) isi.appendChild(el('p', 'fokus', p.fokus));
 
     if (p.kegiatan && p.kegiatan.length) {
-      c.appendChild(el('p', 'label', 'Kegiatan di kelas'));
+      isi.appendChild(el('p', 'label', 'Kegiatan di kelas'));
       var olK = el('ol', 'langkah');
       p.kegiatan.forEach(function (t) { olK.appendChild(el('li', '', t)); });
-      c.appendChild(olK);
+      isi.appendChild(olK);
     }
     if (p.hasil) {
       var hs = el('div', 'hasil');
@@ -274,15 +287,35 @@
       ht.appendChild(el('b', '', 'Hasil pertemuan'));
       ht.appendChild(el('span', '', p.hasil));
       hs.appendChild(ht);
-      c.appendChild(hs);
+      isi.appendChild(hs);
     }
 
-    c.appendChild(el('p', 'label', 'Bawa'));
+    isi.appendChild(el('p', 'label', 'Bawa'));
     var ul = document.createElement('ul');
     (p.bawa || []).forEach(function (t) { ul.appendChild(el('li', '', t)); });
-    c.appendChild(ul);
+    isi.appendChild(ul);
 
-    if (p.luar) c.appendChild(barisIkon('note', 'info', p.luar));
+    if (p.luar) isi.appendChild(barisIkon('note', 'info', p.luar));
+
+    if (s.key === 'selesai') {
+      // pertemuan yang sudah lewat dilipat; isinya tetap bisa dibuka
+      var det = el('details', 'lipat');
+      var sum = document.createElement('summary');
+      sum.appendChild(head);
+      sum.appendChild(kapanBaris);
+      var tombol = el('span', 'lipatnya');
+      tombol.appendChild(el('span', 'buka', 'Lihat isi pertemuan'));
+      tombol.appendChild(el('span', 'tutup', 'Sembunyikan'));
+      tombol.appendChild(ikon('panah'));
+      sum.appendChild(tombol);
+      det.appendChild(sum);
+      det.appendChild(isi);
+      c.appendChild(det);
+    } else {
+      c.appendChild(head);
+      c.appendChild(kapanBaris);
+      c.appendChild(isi);
+    }
     pt.appendChild(c);
   });
 
@@ -332,6 +365,12 @@
     document.getElementById('updated').textContent =
       'Terakhir diperbarui: ' + Number(pd[2]) + ' ' + BULAN[Number(pd[1]) - 1] + ' ' + pd[0];
   }
+
+  /* ---------- Cetak: buka semua kartu yang terlipat ---------- */
+  window.addEventListener('beforeprint', function () {
+    var semua = document.querySelectorAll('details.lipat');
+    for (var i = 0; i < semua.length; i++) semua[i].setAttribute('open', '');
+  });
 
   /* ---------- Tema ---------- */
   var btn = document.getElementById('themebtn');

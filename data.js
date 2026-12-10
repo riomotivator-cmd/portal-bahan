@@ -70,7 +70,7 @@ window.PORTAL = {
 
     { kode: 'L2', judul: 'Bahan ajar ringkas: menulis argumen kritis-kreatif bermultimodal',
       berkas: 'materi/L2_Bahan_Ajar_Ringkas.pdf',
-      kapan: 'Dibaca sebelum pertemuan 1; salinan cetaknya dibagikan dosen di kelas', tersedia: true, berkasInfo: '6 halaman · 295 KB', cetak: false },
+      kapan: 'Dibaca sebelum pertemuan 1. Salinan cetaknya dibagikan dosen di kelas; boleh dibawa pulang, lalu dibawa kembali ke kelas', tersedia: true, berkasInfo: '6 halaman · 295 KB', cetak: false },
 
     { kode: 'L5', judul: 'Panduan pemanfaatan mode verbal, visual, dan data',
       berkas: 'materi/L5_Panduan_Mode.pdf',
@@ -78,7 +78,7 @@ window.PORTAL = {
 
     { kode: 'L8', judul: 'Rubrik penilaian (versi mahasiswa)',
       berkas: 'materi/L8_Rubrik_Mahasiswa.pdf',
-      kapan: 'Dibaca sebelum pertemuan 1; salinan cetaknya dibagikan dosen di kelas', tersedia: true, berkasInfo: '4 halaman · 61 KB', cetak: false },
+      kapan: 'Dibaca sebelum pertemuan 1. Salinan cetaknya dibagikan dosen di kelas; boleh dibawa pulang, lalu dibawa kembali ke kelas', tersedia: true, berkasInfo: '4 halaman · 61 KB', cetak: false },
 
     // L4A: sengaja baru diunggah setelah pertemuan 1 selesai (10 Des 2026), karena
     // repositori ini publik. Tombol unduhnya juga tertahan oleh bukaTahan.
@@ -93,7 +93,8 @@ window.PORTAL = {
      kegiatan : urutan kegiatan di kelas (3 sampai 5 butir, singkat).
      hasil    : satu kalimat tentang apa yang Anda hasilkan pada pertemuan itu.
      bawa     : yang dibawa ke kelas.
-     luar     : tugas di luar kelas.
+     luar     : tugas di luar kelas. Ikut tampil di panel status sebagai
+                "Tugas sebelum Pertemuan N+1" selama pertemuan N+1 belum mulai.
      Semua kolom boleh dikosongkan; kolom kosong tidak ditampilkan.
      Sumber isi: L2, L4A, L5, L7, dan L8 (Fase 1 sampai 4 = Pertemuan 1 sampai 4). */
   pertemuan: [
@@ -119,7 +120,7 @@ window.PORTAL = {
       hasil: 'Daftar sumber beralasan, matriks bukti, dan peta argumen versi 1.',
       bawa: ['Paket sumber (cetak)',
              'Daftar sumber tambahan hasil penelusuran',
-             'L2 dan L5 (cetak)'],
+             'L2 (salinan dari dosen) dan L5 (cetak)'],
       luar: '' },
 
     { no: 3,
@@ -130,7 +131,7 @@ window.PORTAL = {
                'Meninjau draf teman; setiap saran menyebut kode indikator rubrik.',
                'Menguji setiap grafik atau tabel dengan pertanyaan: apa yang ditambahkannya pada argumen?'],
       hasil: 'Peta argumen versi 2, draf esai, dan lembar tinjauan sejawat.',
-      bawa: ['Rubrik (L8), L5, dan paket sumber (cetak)'],
+      bawa: ['Rubrik L8 (salinan dari dosen), serta L5 dan paket sumber (cetak)'],
       luar: '' },
 
     { no: 4,
@@ -141,7 +142,7 @@ window.PORTAL = {
                'Merevisi tulisan, menilai tulisan sendiri dengan rubrik (L8), dan melampirkan pernyataan pemakaian AI.',
                'Memotret naskah akhir di depan dosen pada penutup pertemuan.'],
       hasil: 'Tulisan akhir, catatan refleksi, dan pernyataan pemakaian AI.',
-      bawa: ['Rubrik (L8) dan L2 (cetak)',
+      bawa: ['Rubrik L8 dan L2 (salinan dari dosen)',
              'Ponsel, hanya untuk memotret naskah akhir Anda di depan dosen pada penutup pertemuan'],
       luar: 'Sesudah pertemuan 4: ketik salinan naskah akhir tanpa menambah isi, lalu kirim kepada dosen paling lambat tiga hari sesudah pertemuan 4.' }
   ],
@@ -151,7 +152,7 @@ window.PORTAL = {
     'Semua lembar kerja dikerjakan di kertas, di kelas. Lembar dibagikan dosen pada langkah yang memakainya, jadi tidak ada yang perlu diunduh.',
     'Ponsel tidak dipakai di kelas, kecuali satu kali untuk memotret naskah akhir di depan dosen. Di luar kelas, ponsel boleh dipakai untuk menelusuri sumber tambahan.',
     'Bacalah ketentuan pemakaian kecerdasan buatan (L7) sebelum pertemuan 1.',
-    'Dosen menyimpan map artefak di antara pertemuan. Anda hanya membawa pulang bahan baca, paket sumber, dan daftar sumber.',
+    'Dosen menyimpan map artefak di antara pertemuan. Anda hanya membawa pulang bahan baca (termasuk salinan L2 dan L8 dari dosen), paket sumber, dan daftar sumber.',
     'Ikut serta dalam penelitian ini tidak memengaruhi nilai mata kuliah. Jangan membagikan bahan ini kepada kelas lain selama penelitian berlangsung.'
   ]
 };

@@ -71,7 +71,7 @@ p { text-wrap: pretty; }
 
 a { color: var(--accent); text-underline-offset: 2px; }
 a:hover { color: var(--accent-kuat); }
-:where(a, button, [tabindex]):focus-visible {
+:where(a, button, summary, [tabindex]):focus-visible {
   outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px;
 }
 
@@ -136,6 +136,12 @@ h2 { margin: 0; font-size: 25px; font-weight: 700; }
 .statusdet { display: flex; align-items: flex-start; gap: 9px; margin: 5px 0;
   font-size: 14.5px; color: var(--muted); }
 .statusdet svg { color: var(--accent); margin-top: 3px; }
+.tugas { margin: 16px 0 0; padding: 14px 16px; background: var(--warn-soft); color: var(--warn);
+  border-left: 4px solid var(--warn); border-radius: 0 var(--r-lg) var(--r-lg) 0; }
+.tugas p { margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .07em;
+  text-transform: uppercase; }
+.tugas span { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.55; }
+.tugas small { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; }
 .siapkan { margin: 16px 0 0; padding: 14px 16px; background: var(--surface);
   border: 1px solid var(--line); border-radius: var(--r-lg); }
 .siapkan p { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .07em;
@@ -191,7 +197,18 @@ h2 { margin: 0; font-size: 25px; font-weight: 700; }
   transition: box-shadow .18s, transform .18s; }
 .card:hover { box-shadow: var(--bayang-2); transform: translateY(-1px); }
 .card.s-kini { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-.card.s-selesai { background: var(--bg-alt); }
+.card.s-selesai { background: var(--bg-alt); grid-column: 1 / -1; }
+.card.s-selesai:hover { transform: none; }
+details.lipat > summary { list-style: none; cursor: pointer; display: block; }
+details.lipat > summary::-webkit-details-marker { display: none; }
+.lipatnya { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+  font-size: 13px; font-weight: 700; color: var(--accent); }
+.lipatnya .tutup { display: none; }
+details.lipat[open] .lipatnya .buka { display: none; }
+details.lipat[open] .lipatnya .tutup { display: inline; }
+.lipatnya svg { transition: transform .18s; }
+details.lipat[open] .lipatnya svg { transform: rotate(180deg); }
+details.lipat > .isi { margin-top: 4px; }
 .cardhead { display: flex; align-items: center; justify-content: space-between; gap: 10px;
   margin-bottom: 4px; }
 .cardno { display: inline-flex; align-items: center; gap: 9px; }
@@ -310,6 +327,7 @@ footer p { margin: 3px 0; }
   .skip, .themebtn, nav.jump, .alert, .mundur { display: none !important; }
   .btn { border: 1px solid #000; background: none; color: #000; }
   .card, .item, .status, .kkartu, .angket, .rules li { break-inside: avoid; page-break-inside: avoid; }
+  .lipatnya { display: none; }
   .grid, .kontakgrid { grid-template-columns: 1fr 1fr; }
   section { margin-top: 24px; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8.5pt; color: #555; }
